@@ -7,19 +7,67 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 (() => {
   const key = 'polaroid:y:' + location.pathname;
   history.scrollRestoration = 'manual';
-  let y = 0, held = false, queued = false;
+  let y = 0, held = false, queued = false, ready = !document.documentElement.classList.contains('intro-on');   // not ready while the intro plays
   try { y = +sessionStorage.getItem(key) || 0; } catch (e) {}
-  const save = () => { queued = false; if (held) return; try { sessionStorage.setItem(key, Math.round(scrollY)); } catch (e) {} };
+  const save = () => { queued = false; if (held || !ready) return; try { sessionStorage.setItem(key, Math.round(scrollY)); } catch (e) {} };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(save); } }, { passive: true });
   addEventListener('pagehide', save);
+  addEventListener('intro:done', () => { ready = true; }, { once: true });
   if (!y) return;
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   held = true;                                        // do not save the jumps made while the page settles
-  const go = () => { if (held) scrollTo({ top: y, behavior: 'instant' }); };
-  const release = () => { held = false; };
+  const go = () => { if (held && ready) scrollTo({ top: y, behavior: 'instant' }); };
+  const release = () => { if (ready) held = false; };
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(n => addEventListener(n, release, { once: true, passive: true }));
   go(); requestAnimationFrame(go);
-  addEventListener('load', () => { go(); setTimeout(() => { go(); release(); }, 250); }, { once: true });
+  addEventListener('load', () => { go(); setTimeout(() => { if (ready) { go(); release(); } }, 250); }, { once: true });
+  addEventListener('intro:done', () => { go(); requestAnimationFrame(go); setTimeout(() => { go(); release(); }, 250); }, { once: true });
+})();
+(() => { if (document.documentElement.classList.contains('intro-on')) setTimeout(() => dispatchEvent(new Event('intro:done')), 6500); })();   // safety net
+
+/* 0b. Intro: the logo is drawn letter by letter (left to right), fills in, then the curtain lifts onto the hero */
+(() => {
+  const intro = $('.intro'), root = document.documentElement;
+  if (!intro) return;
+  const src = $('.nav__mark path');
+  if (root.classList.contains('no-intro') || !src || !intro.animate) { intro.remove(); root.classList.remove('intro-on'); dispatchEvent(new Event('intro:done')); return; }
+  scrollTo(0, 0);                                         // the intro always starts at the top
+  const ns = 'http://www.w3.org/2000/svg', svg = $('svg', intro);
+  const d = src.getAttribute('d');
+  const fill = document.createElementNS(ns, 'path');
+  fill.setAttribute('d', d); fill.setAttribute('class', 'fill'); svg.appendChild(fill);
+  const strokes = d.split(/(?=M)/).map(s => {            // one outline per contour, so each letter can start on its own
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', s); p.setAttribute('pathLength', '1'); svg.appendChild(p);
+    const b = p.getBBox(); return { p, cx: b.x + b.width / 2 };
+  });
+  const x0 = Math.min(...strokes.map(s => s.cx)), x1 = Math.max(...strokes.map(s => s.cx));
+  const DRAW = 950, SPREAD = 750, FILL_AT = 1500, SHOT = 2350, SETTLE = 1300, DEVELOP = 2600;
+  const ease = 'cubic-bezier(.65,0,.35,1)';
+  strokes.forEach(({ p, cx }) => {
+    const delay = 250 + (cx - x0) / (x1 - x0 || 1) * SPREAD;
+    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: DRAW, delay, easing: ease, fill: 'both' });
+    p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: FILL_AT, easing: 'linear', fill: 'both' });
+  });
+  fill.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: FILL_AT, easing: 'ease-out', fill: 'both' });
+  /* the shot: a flash whites everything out; behind it the black is gone, the hero is still "undeveloped" and the logo
+     starts settling onto the logo under the hero title. As the flash clears the hero develops like instant film. */
+  const flash = document.createElement('span');
+  flash.className = 'intro__flash'; intro.appendChild(flash);
+  const PEAK = SHOT + 120;
+  flash.animate([{ opacity: 0 }, { opacity: 1, offset: .11 }, { opacity: 0 }], { duration: 1100, delay: SHOT, easing: 'ease-out', fill: 'both' });
+  intro.animate([{ backgroundColor: '#000' }, { backgroundColor: 'rgba(0,0,0,0)' }], { duration: 1, delay: PEAK, fill: 'both' });
+  const target = $('.hero__logo');
+  const from = svg.getBoundingClientRect(), to = target.getBoundingClientRect();
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2), k = to.width / from.width;
+  const glide = svg.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: SETTLE, delay: PEAK, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both' });
+  const dev = [];
+  const raw = { filter: 'brightness(.38) saturate(.1) contrast(.72) blur(12px)' };
+  const media = $('.hero__media'), title = $('.hero__title');
+  if (media) dev.push(media.animate([raw, { filter: 'brightness(1) saturate(1) contrast(1) blur(0px)' }], { duration: DEVELOP, delay: PEAK, easing: 'cubic-bezier(.35,0,.15,1)', fill: 'both' }));
+  if (title) dev.push(title.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, delay: PEAK + 650, easing: 'ease-out', fill: 'both' }));
+  glide.onfinish = () => { root.classList.remove('intro-on'); intro.remove(); dispatchEvent(new Event('intro:done')); };      // the hero's own logo takes over at the same spot
+  Promise.all(dev.map(a => a.finished)).then(() => dev.forEach(a => a.cancel())).catch(() => {});
 })();
 
 /* 1. Rotating word in the slogan */
@@ -39,7 +87,19 @@ rotate($('#swap2'), ['you', 'us', 'now', 'next'], 2400);
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: .12 });
-$$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+$$('.reveal:not(.dcard)').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+/* the three concept cards: one after another. On one column each waits for its own turn on screen. */
+const cards = $('.cards3');
+if (cards) {
+  const show = (c, d) => { c.style.transitionDelay = d + 'ms'; c.classList.add('in'); setTimeout(() => { c.style.transitionDelay = ''; }, d + 1300); };
+  const together = !matchMedia('(max-width:980px)').matches;
+  const seq = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, k) => {
+    if (together) $$('.dcard', cards).forEach((c, i) => show(c, i * 220)); else show(e.target, k * 220);   // cards that arrive together still go in turn
+    together ? seq.disconnect() : seq.unobserve(e.target);
+  }), { threshold: .12 });   // the same trigger point as the other text
+  if (together) seq.observe(cards); else $$('.dcard', cards).forEach(c => seq.observe(c));
+}
 
 /* 3. Nav active state — by chapter (about / plan / concept / design) */
 const links = $$('.nav__links a');

@@ -103,7 +103,7 @@ h3:has(.ko),h4:has(.ko){line-height:1.3}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 76%}   /* keeps both lights in the first screen */
 @media (orientation:portrait){.hero__media img{object-position:55% 50%}}
 .hero__inner{position:relative;width:min(var(--col),100% - var(--side) * 2);display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}
-.hero__title{font-size:clamp(28px,3.6vw,52px);line-height:.96;font-weight:600;letter-spacing:-.03em;font-kerning:none}  /* per-letter values are set in the HTML */
+.hero__title{font-size:clamp(31px,4.1vw,60px);line-height:.96;font-weight:600;letter-spacing:-.03em;font-kerning:none}  /* per-letter values are set in the HTML */
 .hero__logo{height:clamp(16px,1.6vw,24px);width:auto;filter:brightness(0) invert(1)}
 .swap{display:inline-block;padding:0 .04em .14em;margin-bottom:-.14em;background:var(--bleed);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s,transform .35s var(--ease)}
 .swap.out{opacity:0;transform:translateY(.25em)}
@@ -124,6 +124,12 @@ h3:has(.ko),h4:has(.ko){line-height:1.3}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--block)}
 .dcard{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:var(--r-m);padding:var(--sp-8);min-height:416px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .5s var(--ease)}
 .dcard:hover{transform:translateY(-8px)}
+.dcard__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+/* a dim under the label (top) and the text (bottom) so they read over the photo */
+.dcard--photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 66%,rgba(0,0,0,.86) 100%)}
+.dcard--dense::before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,.3) 48%,rgba(0,0,0,.78) 66%,rgba(0,0,0,.92) 100%)}  /* bright prints sit under the text */
+.dcard--photo>.dcard__head,.dcard--photo>h3,.dcard--photo>p{z-index:2}
+.dcard--photo p{color:#d6d6d6}
 .dcard__head{position:absolute;left:var(--sp-8);top:var(--sp-8);display:flex;align-items:center;gap:var(--sp-3);font-weight:600;font-size:var(--fs-20);line-height:32px}
 .ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:var(--fs-16);line-height:1}
 .ico--orange{background:#ff5a1f;color:#fff}
@@ -267,10 +273,20 @@ h3:has(.ko),h4:has(.ko){line-height:1.3}
 .footer__links a{color:var(--ink);transition:opacity .25s}
 .footer__links a:hover{opacity:.5}
 
+/* ---------- intro: logo drawing on black ---------- */
+html.intro-on{overflow:hidden}
+html.intro-on .hero__logo{visibility:hidden}   /* the intro logo lands here */
+.intro{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;animation:intro-fallback 0s linear 6s forwards}
+.no-intro .intro{display:none}
+.intro svg{width:clamp(180px,21vw,320px);height:auto;overflow:visible}
+.intro path{fill:none;stroke:#fff;stroke-width:1.15;stroke-dasharray:1 1;stroke-dashoffset:1}
+.intro path.fill{fill:#fff;stroke:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:0}
+.intro__flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+@keyframes intro-fallback{to{visibility:hidden;pointer-events:none}}
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(var(--sp-8));transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.dcard.reveal{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){

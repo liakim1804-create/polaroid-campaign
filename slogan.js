@@ -90,7 +90,7 @@
 
   /* grid on the whole-slogan view: cap and base line of both rows, and both sides of every letter (the spacing) */
   const metrics = [0, 1].map(i => { const r = glyphs.filter(g => g.line === i); return { x: r[0].x0, lines: [r[0].y0, r[0].y1] }; });   // F / N
-  const split = (Math.max(...rows[0].map(g => g.y1)) + Math.min(...rows[1].map(g => g.y0))) / 2;   // between the two rows
+  const baseTop = Math.max(...rows[0].map(g => g.y1)), capBottom = Math.min(...rows[1].map(g => g.y0));   // where each row's text ends
   const ioCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const grow = p => .5 - Math.cos(Math.PI * p) / 2;
 
@@ -120,7 +120,7 @@
     glyphs.forEach((g, n) => {
       const from = back ? t0 + n * BACK_STEP : .15 + n * .035, p = grow(ramp(t, from, from + (back ? .6 : .9))) * (1 - away);
       if (p <= 0) return;
-      const oy = sy((g.y0 + g.y1) / 2), top = g.line ? sy(split) : 0, end = g.line ? H : sy(split);   // own half only
+      const oy = sy((g.y0 + g.y1) / 2), top = g.line ? sy(capBottom) : 0, end = g.line ? H : sy(baseTop);   // stop at the text, nothing in the gap between rows
       [g.x0, g.x1].forEach(x => { const px = Math.round(sx(x)) + .5; stroke(px, oy - (oy - top) * p, px, oy + (end - oy) * p, .16); });
     });
   }

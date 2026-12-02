@@ -6,9 +6,33 @@
 <title>Polaroid — Feel Your Next Photo.</title>
 <meta name="description" content="폴라로이드가 상상하는 사진의 다음 형태. PHOTO BECOMES ___ 캠페인 웹사이트.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="styles.css?v=121">
+<link rel="stylesheet" href="styles.css?v=154">
+<script>
+(function () {
+  var root = document.documentElement, path = "polaroid:y:" + location.pathname;
+  /* a hard refresh (Cmd/Ctrl + Shift + R, Ctrl/Shift + F5) cannot be told from a plain one once the page loads,
+     so the key press is noted before the page goes away */
+  addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    if (((e.metaKey || e.ctrlKey) && e.shiftKey && k === "r") || ((e.ctrlKey || e.shiftKey) && k === "f5")) {
+      try { sessionStorage.setItem("polaroid:hard", "1"); } catch (x) {}
+    }
+  }, true);
+  var hard = false, nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  try { hard = sessionStorage.getItem("polaroid:hard") === "1"; sessionStorage.removeItem("polaroid:hard"); } catch (x) {}
+  var again = nav && (nav.type === "reload" || nav.type === "back_forward");
+  if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches || (again && !hard)) { root.classList.add("no-intro"); return; }   // a plain refresh, an anchor link or less motion: straight in, same spot
+  if (hard) { try { sessionStorage.removeItem(path); } catch (x) {} }                                 // hard refresh: from the top, intro included
+  history.scrollRestoration = "manual";
+  root.classList.add("intro-on");
+  setTimeout(function () { root.classList.remove("intro-on"); }, 6000);   // never leave the page locked
+})();
+</script>
 </head>
 <body>
+
+<!-- intro: the logo draws itself (paths are filled in by main.js from the nav logo) -->
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 355 95" fill="none"></svg></div>
 
 <!-- Top bar (Polaroid.com style): logo left, max 4 text links right -->
 <header class="nav" id="nav">
@@ -71,17 +95,20 @@
       <h2 class="h2 reveal">미래의 사진을<br>감각으로 제안하다.</h2>
       <p class="lead reveal">폴라로이드는 오랫동안 즉석사진을 통해 사진을 직접 <br class="br-m">촬영하고 실물로 확인하는 경험을 만들어 <br class="br-lead">왔습니다. 사진 <br class="br-m">기술이 변화하며 이미지에 다양한 정보를 담을 수 있게 <br class="br-m">된 현재, 폴라로이드가 <br class="br-lead">만들어 온 사진의 형태를 기반으로 <br class="br-m">미래의 사진이 어떤 모습으로 변화할 수 있을지 탐구합니다.</p>
       <div class="cards3 diag">
-        <article class="dcard reveal">
+        <article class="dcard dcard--photo reveal">
+          <img class="dcard__img" src="assets/concept-expand.avif" width="1024" height="1024" alt="" loading="lazy" decoding="async">
           <div class="dcard__head"><span class="ico">1</span>Expand</div>
           <h3>사진의 범위를<br>넓히다</h3>
           <p>단순한 장면 기록을 넘어 소리와 움직임, <br class="br-dm">온도까지 담아내는 경험으로 확장합니다.</p>
         </article>
-        <article class="dcard reveal">
+        <article class="dcard dcard--photo dcard--dense reveal">
+          <img class="dcard__img" src="assets/concept-keep.avif" width="1904" height="2544" alt="어두운 테이블 위에 놓인 폴라로이드 카메라와 흑백 인화 사진" style="object-position:50% 72%" loading="lazy" decoding="async">
           <div class="dcard__head"><span class="ico">2</span>Keep</div>
           <h3>폴라로이드의 본질을<br>이어가다</h3>
           <p>경험이 확장되어도, 촬영한 순간이 즉석에서 <br class="br-dm">인화되어 한 장의 실물로 남는 본질은 지킵니다.</p>
         </article>
-        <article class="dcard reveal">
+        <article class="dcard dcard--photo reveal">
+          <img class="dcard__img" src="assets/concept-imagine.avif" width="1024" height="1024" alt="폴라로이드 사진을 들고 환하게 웃는 두 사람" loading="lazy" decoding="async">
           <div class="dcard__head"><span class="ico">3</span>Imagine</div>
           <h3>사진의 다음 형태를<br>제안하다</h3>
           <p>사람들은 자신의 기억과 감정을 <br class="br-m">사진에 더하고, 다음 <br class="br-d">시대의 사진이 <br class="br-m">어떤 모습일지 새롭게 상상합니다.</p>
@@ -306,8 +333,8 @@
 </main>
 
 
-<script src="main.js?v=29"></script>
+<script src="main.js?v=38"></script>
 <script src="slogan-path.js?v=1"></script>
-<script src="slogan.js?v=14"></script>
+<script src="slogan.js?v=15"></script>
 </body>
 </html>
