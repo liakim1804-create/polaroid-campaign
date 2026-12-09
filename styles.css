@@ -459,3 +459,4 @@ body{background:var(--paper);color:#f2f2f2}
 .vf__hud text,.vf__txt,.vf__txt--sm,.vf__txt--sm .vf__num,.vf__txt .vf__num{letter-spacing:-.01em}  /* viewfinder text tracking -1% */
 #campaign .diag{padding-bottom:var(--section)}  /* same section gap as the others before the viewfinder */
 #campaign{padding-bottom:0}
+#popup{padding-top:calc(var(--block) + var(--sp-8))}  /* a little more room above the photo booth heading */
