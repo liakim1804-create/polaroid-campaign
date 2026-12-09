@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://liakim1804-create.github.io/polaroid-campaign/assets/og-image.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="styles.css?v=239">
+<link rel="stylesheet" href="styles.css?v=245">
 <script>
 (function () {
   var root = document.documentElement, path = "polaroid:y:" + location.pathname;
@@ -126,6 +126,42 @@
           <p>사람들은 자신의 기억과 감정을 <br class="br-m">사진에 더하고, 다음 <br class="br-d">시대의 사진이 <br class="br-m">어떤 모습일지 새롭게 상상합니다.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- VIEWFINDER -->
+  <section data-chapter="plan" class="section" id="viewfinder">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><p class="label">Proposal</p>
+        <h2 class="h2">미래의 사진은<br>어떤 감각일까?</h2></div>
+        <p class="copy muted head__body">우리는 미래의 사진이 소리·에너지·온도를 담는다고 제안합니다.<br>장면의 소리와 에너지, 온도가 수치로 읽히는 사진을 그려 봅니다.<br>사진이 기록을 넘어 하나의 경험이 되는 모습을 직접 보여줍니다.</p>
+      </div>
+    </div>
+    <div class="wrap vf-wrap">
+      <figure class="vf vf--plain reveal">
+        <img src="assets/viewfinder-wave.avif" width="3000" height="1682" alt="왼쪽의 주황빛과 오른쪽의 푸른빛 사이로 소리 파동이 가로로 뻗어 나가는 추상 이미지" loading="lazy" decoding="async">
+      </figure>
+      <figure class="vf reveal">
+        <img src="assets/viewfinder-portrait.avif" width="1856" height="2464" alt="파란 빛과 붉은 소리 파동이 번진 인물 사진 위에 뷰파인더 프레임과 소리·에너지·온도 수치가 겹쳐진 모습" loading="lazy" decoding="async">
+        <svg class="vf__hud" viewBox="0 0 600 600" aria-hidden="true">
+          <g class="vf__line">
+            <path d="M32 26V38M26 32H38M568 26V38M562 32H574M32 562V574M26 568H38M568 562V574M562 568H574"/>
+            <circle cx="300" cy="300" r="30" stroke-dasharray="46 21.6" stroke-dashoffset="23"/>
+            <path d="M300 252V262M300 338V348M252 300H262M338 300H348"/>
+            <path d="M32 486H568" stroke-opacity=".45"/>
+            <path d="M300 478V486" />
+          </g>
+          <g class="vf__fill"><circle cx="300" cy="300" r="1.8"/><circle cx="32" cy="64" r="3"/></g>
+          <g class="vf__txt vf__txt--sm">
+            <text x="44" y="67.5">REC</text>
+            <text x="568" y="67.5" text-anchor="end">08 / 10</text>
+            <text x="32" y="516">SOUND</text><text x="32" y="542" class="vf__num">82 dB</text>
+            <text x="300" y="516" text-anchor="middle">ENERGY</text><text x="300" y="542" text-anchor="middle" class="vf__num">64 %</text>
+            <text x="568" y="516" text-anchor="end">TEMPERATURE</text><text x="568" y="542" text-anchor="end" class="vf__num">36.5 °C</text>
+          </g>
+        </svg>
+      </figure>
     </div>
   </section>
 
@@ -334,42 +370,6 @@
     <div class="wrap booth-bento">
       <figure class="tile"><img src="assets/popup-booth-02-street-lit.avif" width="2160" height="2700" alt="어두운 골목 벽 앞에 놓인 폴라로이드 포토부스, 측면 화면에 캠페인 비주얼이 보인다" loading="lazy" decoding="async"></figure>
       <figure class="tile"><img src="assets/popup-booth-01-subway.avif?v=2" width="2160" height="2700" alt="지하철역 기둥 옆에 놓인 폴라로이드 포토부스, 행인이 흔들리며 지나간다" loading="lazy" decoding="async"></figure>
-    </div>
-  </section>
-
-  <!-- VIEWFINDER -->
-  <section data-chapter="design" class="section section--dark section--flat" id="viewfinder">
-    <div class="wrap">
-      <div class="head reveal">
-        <div><p class="label">Viewfinder</p>
-        <h2 class="h2">셔터를 누르기 전,<br>뷰파인더에 먼저 담긴다.</h2></div>
-        <p class="copy muted head__body">뷰파인더 화면에 소리, 에너지, 온도 수치를 함께 띄웁니다.<br>사진을 찍기 전에 지금의 감각을 숫자로 먼저 확인합니다.<br>찍는 행위가 기록에서 경험으로 넓어지도록 설계했습니다.</p>
-      </div>
-    </div>
-    <div class="wrap vf-wrap">
-      <figure class="vf vf--plain reveal">
-        <img src="assets/viewfinder-wave.avif" width="3000" height="1682" alt="왼쪽의 주황빛과 오른쪽의 푸른빛 사이로 소리 파동이 가로로 뻗어 나가는 추상 이미지" loading="lazy" decoding="async">
-      </figure>
-      <figure class="vf reveal">
-        <img src="assets/viewfinder-portrait.avif" width="1856" height="2464" alt="파란 빛과 붉은 소리 파동이 번진 인물 사진 위에 뷰파인더 프레임과 소리·에너지·온도 수치가 겹쳐진 모습" loading="lazy" decoding="async">
-        <svg class="vf__hud" viewBox="0 0 600 600" aria-hidden="true">
-          <g class="vf__line">
-            <path d="M32 26V38M26 32H38M568 26V38M562 32H574M32 562V574M26 568H38M568 562V574M562 568H574"/>
-            <circle cx="300" cy="300" r="30" stroke-dasharray="46 21.6" stroke-dashoffset="23"/>
-            <path d="M300 252V262M300 338V348M252 300H262M338 300H348"/>
-            <path d="M32 486H568" stroke-opacity=".45"/>
-            <path d="M300 478V486" />
-          </g>
-          <g class="vf__fill"><circle cx="300" cy="300" r="1.8"/><circle cx="32" cy="64" r="3"/></g>
-          <g class="vf__txt vf__txt--sm">
-            <text x="44" y="67.5">REC</text>
-            <text x="568" y="67.5" text-anchor="end">08 / 10</text>
-            <text x="32" y="516">SOUND</text><text x="32" y="542" class="vf__num">82 dB</text>
-            <text x="300" y="516" text-anchor="middle">ENERGY</text><text x="300" y="542" text-anchor="middle" class="vf__num">64 %</text>
-            <text x="568" y="516" text-anchor="end">TEMPERATURE</text><text x="568" y="542" text-anchor="end" class="vf__num">36.5 °C</text>
-          </g>
-        </svg>
-      </figure>
     </div>
   </section>
 

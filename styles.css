@@ -436,7 +436,7 @@ body{background:var(--paper);color:#f2f2f2}
 .section--dark{background:var(--paper)}
 #popup.section--dark{background:var(--paper)}
 .btn--lime{background:#fff;color:#111}.btn--lime:hover{background:#ddd}
-#about,#idea,#campaign,#design{--paper:#fff;--grey:#efefef;--grey-2:#e4e4e4;--mute:#6f6f6f;--body:#404040;background:#fff;color:var(--ink)}
+#about,#idea,#campaign,#viewfinder,#design{--paper:#fff;--grey:#efefef;--grey-2:#e4e4e4;--mute:#6f6f6f;--body:#404040;background:#fff;color:var(--ink)}
 #design{padding-top:0}  /* white-on-white with #campaign: one section gap, not two */
 .d-logo,.d-type{background:var(--grey)}  /* light cards stay visible on the white design section */
 #posters{padding-top:var(--section)}  /* same section gap as the others after the white→dark switch */
@@ -444,7 +444,7 @@ body{background:var(--paper);color:#f2f2f2}
 #popup{padding-bottom:var(--section)}  /* same gap as other sections before the white ending */
 
 /* viewfinder: HUD drawn over the untouched photo */
-#viewfinder{padding-block:var(--block) var(--section)}#viewfinder .head{margin-bottom:0}#viewfinder .vf-wrap{margin-top:var(--block);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+#viewfinder{padding-block:0 var(--section)}#viewfinder .head{margin-bottom:0}#viewfinder .vf-wrap{margin-top:var(--block);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
 .vf{position:relative;margin:0;grid-column:span 6;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;background:#000}
 .vf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}.vf--plain img{object-position:56% 50%}
 .vf__hud{position:absolute;inset:0;width:100%;height:100%;color:#fff;font-family:inherit}
@@ -457,3 +457,5 @@ body{background:var(--paper);color:#f2f2f2}
 .vf__hud{filter:drop-shadow(0 0 5px rgba(0,0,0,.55))}  /* keeps the readouts legible over the bright skin */
 .vf__txt--sm{font-size:10px;letter-spacing:.2em;font-weight:400;fill-opacity:.75}.vf__txt--sm .vf__num{font-size:20px;letter-spacing:.04em;font-weight:300;fill-opacity:1}
 .vf__hud text,.vf__txt,.vf__txt--sm,.vf__txt--sm .vf__num,.vf__txt .vf__num{letter-spacing:-.01em}  /* viewfinder text tracking -1% */
+#campaign .diag{padding-bottom:var(--section)}  /* same section gap as the others before the viewfinder */
+#campaign{padding-bottom:0}
