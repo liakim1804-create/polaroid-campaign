@@ -205,6 +205,15 @@ $$('.story--reel').forEach(story => {
   story.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
 });
 
+/* viewfinder wave: the motion starts from its first frame when the tile comes on screen, and stops when it leaves */
+$$('.vf__motion').forEach(video => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(es => {
+    if (es[es.length - 1].isIntersecting) { video.currentTime = 0; video.play().catch(() => {}); }
+    else video.pause();
+  }, { threshold: .35 }).observe(video);
+});
+
 /* feed strip: the posts creep to the left, then snap one place on (measured from the reference: 2.1s a post,
    exponential in and out on top of a slow steady drift); loops forever, only while on screen */
 $$('.strip').forEach(strip => {
