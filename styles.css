@@ -462,5 +462,3 @@ body{background:var(--paper);color:#f2f2f2}
 #campaign .diag{padding-bottom:var(--section)}  /* same section gap as the others before the viewfinder */
 #campaign{padding-bottom:0}
 #popup{padding-top:calc(var(--block) + var(--sp-8))}  /* a little more room above the photo booth heading */
-.d-grad{grid-row:span 2}  /* Color card as tall as the slogan card above */
-@media (max-width:980px){.d-grad{grid-row:span 1}}
