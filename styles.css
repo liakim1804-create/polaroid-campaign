@@ -361,7 +361,7 @@ html.intro-on .hero__logo{visibility:hidden}   /* the intro logo lands here */
 .fullshot{margin:0;width:100%}
 .fullshot img{display:block;width:100%;height:clamp(54vw,100svh,74.84vw);object-fit:cover;object-position:50% 42%}
 @media (orientation:portrait){.fullshot img{height:auto;aspect-ratio:9/10;object-position:78% 50%}}
-.fullshot--book img{height:auto;aspect-ratio:5/4;object-position:50% 50%}   /* whole width, whole picture: the book nearly fills its height, so nothing is cropped */
+.fullshot--book img{height:auto;aspect-ratio:4/5;object-position:50% 50%}   /* upright picture at the whole width, never cropped: taller than the screen on purpose */
 
 
 /* body copy: even line lengths */
